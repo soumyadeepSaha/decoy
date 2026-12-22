@@ -40,7 +40,7 @@ func (s *stream) letter(set string) byte { return set[s.intn(len(set))] }
 func (s *stream) digit(from int) byte    { return byte('0' + from + s.intn(10-from)) }
 func (s *stream) digits(n int) string    { return s.from("0123456789", n) }
 func (s *stream) from(set string, n int) string {
-	b := make([]byte, n)
+	b := make([]byte, max(n, 0))
 	for i := range b {
 		b[i] = s.letter(set)
 	}

@@ -91,7 +91,7 @@ var rules = []rule{
 	{kind: SSN, hint: []string{"ssn", "social security"}, re: rx(`(?i)(?:ssn|social security)[^\d\n]{0,24}([0-8][0-9]{2}[ -]?[0-9]{2}[ -]?[0-9]{4})`), group: 1, ok: ssn},
 	{kind: NINO, digit: true, re: rx(`[A-CEGHJ-PR-TW-Z][A-CEGHJ-NPR-TW-Z] ?[0-9]{2} ?[0-9]{2} ?[0-9]{2} ?[A-D]`)},
 	{kind: Passport, hint: []string{"passport"}, re: rx(`(?i)passport[^\n]{0,20}?[\s:#]([A-Z]{0,2}[0-9]{6,9})`), group: 1},
-	{kind: Account, hint: []string{"account", "acct", "a/c", "acc no"}, re: rx(`(?i)(?:account|acct|a/c|acc)\b[^\d\n]{0,20}([0-9][0-9 -]{6,20}[0-9])`), group: 1},
+	{kind: Account, hint: []string{"account", "acct", "a/c", "acc no"}, re: rx(`(?i)(?:account|acct|a/c|acc)\b[^\d\n]{0,20}([0-9][0-9 -]{6,20}[0-9])`), group: 1, ok: digitsBetween(7, 20)},
 	{kind: Birth, hint: []string{"birth", "dob", "d.o.b", "born"}, re: rx(`(?i)(?:\bdate of birth|\bdob|\bd\.o\.b\.?|\bborn(?: on)?|\bbirth ?(?:date|day))[^\w\n]{0,4}(?:is |was |on )?\s*([0-3]?[0-9][/.-][0-3]?[0-9][/.-](?:19|20)?[0-9]{2}|(?:19|20)[0-9]{2}-[01][0-9]-[0-3][0-9]|[0-3]?[0-9](?:st|nd|rd|th)? ` + monthRx + `,? (?:19|20)[0-9]{2}|` + monthRx + ` [0-3]?[0-9](?:st|nd|rd|th)?,? (?:19|20)[0-9]{2})`), group: 1},
 
 	{kind: MAC, hint: []string{":", "-"}, digit: true, re: rx(`(?i)[0-9a-f]{2}(?::[0-9a-f]{2}){5}|[0-9a-f]{2}(?:-[0-9a-f]{2}){5}`)},
