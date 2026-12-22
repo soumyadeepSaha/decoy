@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decoy: AI chats see a stunt double of your private data</title>
+<meta name="description" content="A free browser extension that swaps names, numbers and keys for realistic fakes before an AI chat sees them, and shows you the real ones in the reply.">
+<link rel="icon" href="duck.svg">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#"><img src="duck.svg" alt="" width="40" height="40">Decoy</a>
+  <nav><a href="#install">Install</a><a href="#developers">For developers</a><a href="https://github.com/soumyadeepSaha/decoy">GitHub</a></nav>
+</header>
+
+<section class="sky">
+  <h1>Your private data gets a stunt double</h1>
+  <p class="lead">Decoy swaps names, numbers and keys for realistic fakes before an AI chat sees them. When the reply comes back, you read the real ones. It is free and runs entirely in your browser.</p>
+</section>
+
+<section class="pond" aria-label="Try it">
+  <div class="above">
+    <div class="labelrow"><label for="you">What you type</label>
+      <div class="samples" role="group" aria-label="Examples">
+        <button data-s="mail" aria-pressed="true">An email</button><button data-s="health" aria-pressed="false">A health question</button><button data-s="code" aria-pressed="false">A config file</button>
+      </div></div>
+    <div class="edit"><div id="paint" aria-hidden="true"></div><textarea id="you" spellcheck="false" rows="7"></textarea></div>
+  </div>
+  <div class="line" aria-hidden="true">
+    <img class="duck" src="duck.svg" alt="" width="128" height="128">
+    <svg viewBox="0 0 1200 30" preserveAspectRatio="none"><path d="M0 14c50-9 100-9 150 0s100 9 150 0 100-9 150 0 100 9 150 0 100-9 150 0 100 9 150 0 100-9 150 0 100 9 150 0v16H0Z"/></svg>
+  </div>
+  <div class="water"><div class="below">
+    <h2>What the AI sees</h2>
+    <output id="ai" for="you">Loading the engine, about 3 MB.</output>
+    <div id="replies" hidden>
+      <div><h2>What it writes back</h2><p id="raw"></p></div>
+      <div class="dry"><h2>What you read</h2><p id="real"></p></div>
+    </div>
+  </div></div>
+</section>
+
+<main>
+<section>
+  <h2>A decoy can never be a real person</h2>
+  <p>Fakes keep the shape of the original, so the AI can still reason about them. Each one is also invalid by design. Nobody else's phone rings.</p>
+  <table>
+    <thead><tr><th scope="col">Yours</th><th scope="col">Its decoy</th><th scope="col">Why it is safe</th></tr></thead>
+    <tbody id="table">
+      <tr><td>4111 1111 1111 1111</td><td></td><td>Fails the card checksum</td></tr>
+      <tr><td>+91 98765 43210</td><td></td><td>No number starts with 00 after the country code</td></tr>
+      <tr><td>(415) 867-5309</td><td></td><td>555-01xx is reserved for fiction</td></tr>
+      <tr><td>2341 2341 2346</td><td></td><td>Aadhaar never starts with 0 or 1</td></tr>
+      <tr><td>meera@brightlabs.io</td><td></td><td>example.com cannot receive mail</td></tr>
+      <tr><td>54.231.10.9</td><td></td><td>The range is reserved for documentation</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="two">
+  <div>
+    <h2>What it catches</h2>
+    <ul class="plain">
+      <li><b>People.</b> Names, emails, phone numbers, street addresses, birth dates.</li>
+      <li><b>Money.</b> Cards, bank accounts, IBAN, UPI, crypto wallets.</li>
+      <li><b>IDs.</b> Aadhaar, PAN, GSTIN, US SSN, UK National Insurance, passports.</li>
+      <li><b>Secrets.</b> Passwords, private keys, and keys for OpenAI, AWS, GitHub, Stripe, Slack and more.</li>
+      <li><b>Anything you add.</b> A client, a codename, your street.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>How it finds names</h2>
+    <p>No list holds every name, so Decoy carries its own neural network: 2.1 million weights, written from scratch in Go with no machine learning library, trained in under ten minutes on two CPU cores. It ships inside the extension and never calls home.</p>
+    <p>It leaves Einstein, Shakespeare and Taylor Swift alone, because a question about them should stay about them.</p>
+  </div>
+</section>
+
+<section id="install">
+  <h2>Install it</h2>
+  <p>Works in Chrome, Edge, Brave and other Chromium browsers.</p>
+  <ol>
+    <li><a href="https://github.com/soumyadeepSaha/decoy/archive/refs/heads/main.zip">Download the code</a> and unzip it.</li>
+    <li>Open <code>chrome://extensions</code> and turn on Developer mode, top right.</li>
+    <li>Press Load unpacked and choose the <code>extension</code> folder.</li>
+    <li>Open ChatGPT, Claude, Gemini or another AI chat and type as usual.</li>
+  </ol>
+</section>
+
+<section id="developers">
+  <h2>For developers</h2>
+  <p>The same engine is a command line tool. Put <code>decoy run</code> in front of anything that talks to an AI API, and its requests go out with decoys. Streaming and tool calls come back restored.</p>
+  <pre><code>go install github.com/soumyadeepSaha/decoy/cmd/decoy@latest
+
+decoy run -- python agent.py      # protect one program
+decoy scan src/ config.env        # find secrets, exit 1 if any
+cat app.log | decoy cloak -map m.json</code></pre>
+</section>
+
+<section>
+  <h2>What it cannot do</h2>
+  <ul class="plain">
+    <li><b>Read images, PDFs or Word files.</b> It warns you when you attach one. Text files are swapped.</li>
+    <li><b>Catch every name.</b> On a public test set of real emails and forum posts it finds about 87 of every 100 name words. Glance at the highlights before you send.</li>
+    <li><b>Hide what your story gives away.</b> "The only dentist in Digha" is a name in all but spelling.</li>
+    <li><b>Protect you from the page itself.</b> The site you are chatting on can read what is shown on it. Decoy controls what gets sent.</li>
+  </ul>
+</section>
+</main>
+
+<footer><p>Decoy is open source under the MIT licence. This page loads nothing from other sites and what you type in it stays here.</p></footer>
+<script src="wasm_exec.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

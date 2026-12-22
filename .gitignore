@@ -1,0 +1,6 @@
+/decoy
+/dist/
+*.zip
+node_modules/
+train/data/
+.DS_Store

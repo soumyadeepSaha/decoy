@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Decoy</title>
+<link rel="stylesheet" href="popup.css">
+<header>
+  <img src="icons/128.png" alt="" width="44" height="44">
+  <div>
+    <h1>Decoy</h1>
+    <p id="status">Starting</p>
+  </div>
+  <label class="switch"><input type="checkbox" id="enabled"><span></span><b class="sr">Decoy on</b></label>
+</header>
+
+<main>
+  <button id="site" class="wide main" hidden></button>
+  <button id="xray" class="wide" hidden aria-pressed="false">Show what the AI sees</button>
+
+  <section>
+    <label for="words">Always hide these words</label>
+    <textarea id="words" rows="3" spellcheck="false" placeholder="One per line: a client, a codename, your street"></textarea>
+  </section>
+
+  <details>
+    <summary>What to hide</summary>
+    <div id="kinds"></div>
+  </details>
+
+  <details>
+    <summary>Options</summary>
+    <label class="opt"><input type="checkbox" id="paste"> Swap text as I paste it</label>
+    <label class="opt"><input type="checkbox" id="files"> Swap values inside text files I attach</label>
+    <label class="opt"><input type="checkbox" id="remember"> <span>Remember swaps after I close the browser<small>Keeps old chats readable. Real values are then stored on this computer's disk.</small></span></label>
+  </details>
+
+  <details>
+    <summary>Restore copied text</summary>
+    <textarea id="in" rows="3" spellcheck="false" placeholder="Paste text that has decoys in it"></textarea>
+    <output id="out" hidden></output>
+  </details>
+</main>
+
+<footer>
+  <span id="size"></span>
+  <button id="forget">Forget all swaps</button>
+</footer>
+<script src="popup.js"></script>
+</html>

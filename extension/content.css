@@ -1,0 +1,7 @@
+::highlight(decoy-found) {
+  background-color: rgb(226 162 27 / 0.38);
+  text-decoration: underline 2px #c98709;
+}
+::highlight(decoy-restored) {
+  text-decoration: underline dotted 1.5px #18926f;
+}
