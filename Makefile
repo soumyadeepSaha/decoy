@@ -10,7 +10,7 @@ test:
 
 # The browser engine. Its output is committed so the extension loads without Go.
 wasm:
-	GOOS=js GOARCH=wasm $(GO) build -trimpath -ldflags "-s -w" -o extension/engine.wasm ./cmd/decoy-wasm
+	GOOS=js GOARCH=wasm $(GO) build -trimpath -buildvcs=false -ldflags "-s -w" -o extension/engine.wasm ./cmd/decoy-wasm
 	cp "$$($(GO) env GOROOT)/lib/wasm/wasm_exec.js" extension/wasm_exec.js
 	cp extension/engine.wasm extension/wasm_exec.js docs/
 
