@@ -27,7 +27,7 @@ func TestFindsNames(t *testing.T) {
 		"Email Oluwaseun Adebayo about the invoice.": "Oluwaseun Adebayo",
 		"my name is katarzyna nowak":                 "katarzyna nowak",
 		"Attendees: Wei Zhang, Fatima Noor":          "Wei Zhang|Fatima Noor",
-		"Deploy Kubernetes to the new cluster.":   "",
+		"Deploy Kubernetes to the new cluster.":      "",
 	} {
 		var got []string
 		for _, s := range m.People(text, 0.5) {
